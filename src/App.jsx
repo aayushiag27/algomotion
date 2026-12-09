@@ -1,6 +1,7 @@
 import AlgorithmRace from "./components/AlgorithmRace";
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
+import SearchingVisualizer from "./components/SearchingVisualizer";
 
 const INITIAL_ARRAY = [42, 18, 65, 29, 83, 11, 54, 36, 72, 24];
 
@@ -216,9 +217,10 @@ function App() {
           <span>algomotion</span>
         </a>
 
-        <nav className="nav-links">
+       <nav className="nav-links">
   <a href="#visualizer">Visualizer</a>
   <a href="#race">Race Mode</a>
+  <a href="#search">Search Lab</a>
   <a href="#learn">Learn</a>
 </nav>
 
@@ -444,7 +446,10 @@ function App() {
           </div>
         </section>
 <AlgorithmRace />
-        <section className="learn-section" id="learn">
+
+<SearchingVisualizer />
+
+<section className="learn-section" id="learn">
           <div className="learn-heading">
             <span className="section-number">02 / UNDER THE HOOD</span>
             <h2>Understand the logic.</h2>
