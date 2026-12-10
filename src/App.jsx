@@ -7,7 +7,9 @@ import AlgorithmRace from "./components/AlgorithmRace";
 import SearchingVisualizer from "./components/SearchingVisualizer";
 import Login from "./pages/Login";
 import "./App.css";
-
+import ForgotPassword from "./pages/ForgotPassword";
+import Signup from "./pages/Signup";
+import VerifyEmail from "./pages/VerifyEmail";
 function App() {
   return (
     <BrowserRouter>
@@ -21,6 +23,9 @@ function App() {
         </Route>
 
         <Route path="/login" element={<Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
       </Routes>
     </BrowserRouter>
   );
