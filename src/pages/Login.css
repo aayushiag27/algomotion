@@ -273,3 +273,111 @@
     padding: 55px 8%;
   }
 }
+.password-input-wrap {
+  position: relative;
+}
+
+.password-input-wrap input {
+  padding-right: 65px !important;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 13px;
+  top: 16px;
+  border: none;
+  background: transparent;
+  color: #8270bd;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-feedback {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: -8px 0 18px;
+}
+
+.error-message {
+  color: #c04d5b;
+}
+
+.success-message {
+  color: #38845b;
+}
+/* Password input styling */
+.password-input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrap input {
+  width: 100%;
+  height: 52px;
+  padding: 0 65px 0 16px;
+  border: 1px solid #e4def0;
+  border-radius: 12px;
+  background: #fff;
+  color: #302b3d;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.password-input-wrap input:focus {
+  border-color: #9b83dc;
+  box-shadow: 0 0 0 4px rgba(155, 131, 220, 0.12);
+}
+
+.password-input-wrap input::placeholder {
+  color: #aaa3b8;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #8871c3;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.password-input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrap input {
+  width: 100%;
+  height: 52px;
+  padding: 0 65px 0 16px;
+  border: 1px solid #e4def0;
+  border-radius: 12px;
+  background: #fff;
+  color: #302b3d;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.password-input-wrap input:focus {
+  border-color: #9b83dc;
+  box-shadow: 0 0 0 4px rgba(155, 131, 220, 0.12);
+}
+
+.password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #8871c3;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
