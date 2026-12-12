@@ -1,12 +1,14 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./ForgotPassword.css";
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -23,9 +25,9 @@ export default function ForgotPassword() {
       return;
     }
 
-    setMessage(
-      "If an account exists with this email, a reset link will be sent."
-    );
+    setMessage("Redirecting you to the password reset page...");
+
+    navigate("/reset-password");
   };
 
   return (

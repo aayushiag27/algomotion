@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Signup.css";
 
 export default function Signup() {
@@ -11,12 +11,12 @@ export default function Signup() {
   const [showPassword, setShowPassword] = useState(false);
   const [accepted, setAccepted] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setError("");
-    setSuccess("");
 
     if (!name.trim() || !email.trim() || !password || !confirmPassword) {
       setError("Please fill in all fields.");
@@ -43,7 +43,7 @@ export default function Signup() {
       return;
     }
 
-    setSuccess("Your details look good! Account creation will be available soon.");
+    navigate("/verify-email");
   };
 
   return (
@@ -55,7 +55,9 @@ export default function Signup() {
 
       <section className="signup-card">
         <span className="signup-kicker">START YOUR JOURNEY</span>
+
         <h1>Create your account.</h1>
+
         <p className="signup-description">
           A little curiosity goes a long way. Join AlgoMotion and make algorithms
           easier to understand.
@@ -63,6 +65,7 @@ export default function Signup() {
 
         <form onSubmit={handleSubmit}>
           <label htmlFor="signup-name">Full name</label>
+
           <input
             id="signup-name"
             type="text"
@@ -72,6 +75,7 @@ export default function Signup() {
           />
 
           <label htmlFor="signup-email">Email address</label>
+
           <input
             id="signup-email"
             type="email"
@@ -81,6 +85,7 @@ export default function Signup() {
           />
 
           <label htmlFor="signup-password">Password</label>
+
           <div className="signup-password-wrap">
             <input
               id="signup-password"
@@ -89,6 +94,7 @@ export default function Signup() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+
             <button
               type="button"
               className="signup-toggle"
@@ -99,6 +105,7 @@ export default function Signup() {
           </div>
 
           <label htmlFor="confirm-password">Confirm password</label>
+
           <input
             id="confirm-password"
             type={showPassword ? "text" : "password"}
@@ -117,7 +124,6 @@ export default function Signup() {
           </label>
 
           {error && <p className="signup-error">{error}</p>}
-          {success && <p className="signup-success">{success}</p>}
 
           <button type="submit" className="signup-button">
             Create account <span>↗</span>
