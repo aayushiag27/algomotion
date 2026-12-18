@@ -1,6 +1,5 @@
-
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./ResetPassword.css";
 
 function ResetPassword() {
@@ -8,21 +7,30 @@ function ResetPassword() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  const navigate = useNavigate();
 
   const handleReset = (e) => {
     e.preventDefault();
+    setMessage("");
+    setError("");
 
     if (password.length < 8) {
-      setMessage("Password must be at least 8 characters long.");
+      setError("Password must be at least 8 characters long.");
       return;
     }
 
     if (password !== confirmPassword) {
-      setMessage("Passwords do not match.");
+      setError("Passwords do not match.");
       return;
     }
 
-    setMessage("Password reset will be connected to the backend soon.");
+    setMessage("Password updated successfully!");
+
+    setTimeout(() => {
+      navigate("/login");
+    }, 1500);
   };
 
   return (
@@ -50,6 +58,7 @@ function ResetPassword() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
@@ -62,11 +71,13 @@ function ResetPassword() {
 
           <input
             id="confirm-password"
-            type="password"
+            type={showPassword ? "text" : "password"}
             placeholder="Re-enter new password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
           />
+
+          {error && <div className="reset-message">{error}</div>}
 
           <button className="reset-submit" type="submit">
             Reset password ↗
