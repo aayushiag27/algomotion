@@ -63,7 +63,8 @@
 
 .search-tabs button,
 .search-actions button,
-.search-random {
+.search-random,
+.search-apply {
   border: 0;
   cursor: pointer;
   font: inherit;
@@ -71,6 +72,7 @@
   padding: 11px 16px;
   background: transparent;
   color: #62566e;
+  transition: 0.2s ease;
 }
 
 .search-tabs button.active {
@@ -85,17 +87,40 @@
   font-weight: 700;
 }
 
+.search-random:hover,
+.search-apply:hover {
+  transform: translateY(-2px);
+}
+
+.search-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 16px;
+  margin-top: 25px;
+  border-radius: 12px;
+  background: #f3eff9;
+  color: #6b5687;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.search-info span {
+  font-size: 19px;
+}
+
 .search-array {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 55px 0;
+  padding: 55px 0 25px;
 }
 
 .search-cell {
   text-align: center;
   min-width: 54px;
+  transition: opacity 0.25s ease;
 }
 
 .search-number {
@@ -113,19 +138,69 @@
 
 .search-number.checking {
   background: #f5e8a8;
+  color: #57451c;
   transform: translateY(-7px);
+  box-shadow: 0 8px 18px #d9c36b45;
 }
 
 .search-number.is-found {
   background: #b9dfc1;
   color: #245b35;
+  transform: translateY(-7px) scale(1.06);
+  box-shadow: 0 8px 18px #8bc99b55;
 }
 
-.search-cell > span {
+.search-cell.cell-eliminated {
+  opacity: 0.28;
+}
+
+.search-cell > span:not(.search-pointer) {
   display: block;
   margin-top: 9px;
   color: #9a8da4;
   font-size: 11px;
+}
+
+.search-pointer {
+  display: inline-block;
+  margin-top: 7px;
+  color: #8060a8;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.search-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 35px;
+  color: #83778e;
+  font-size: 11px;
+}
+
+.search-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.search-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.legend-checking {
+  background: #f0d77c;
+}
+
+.legend-found {
+  background: #91c99d;
+}
+
+.legend-eliminated {
+  background: #c8bdd2;
 }
 
 .search-inputs {
@@ -156,6 +231,28 @@
 
 .search-inputs input:focus {
   border-color: #9677c6;
+  box-shadow: 0 0 0 3px #9677c61a;
+}
+
+.search-apply {
+  background: #eee8f5;
+  color: #674a91;
+  font-weight: 700;
+  min-height: 45px;
+}
+
+.search-error {
+  color: #b34c57;
+  font-size: 13px;
+  margin: -12px 0 20px;
+}
+
+.search-playback {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 .search-actions {
@@ -168,6 +265,10 @@
   font-weight: 650;
 }
 
+.search-actions button:hover:not(:disabled) {
+  background: #e5dced;
+}
+
 .search-actions button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
@@ -178,28 +279,67 @@
   color: white;
 }
 
+.search-actions .search-play {
+  background: #dcd0ed;
+  color: #50376f;
+}
+
+.search-speed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #796c85;
+  font-size: 12px;
+}
+
+.search-speed input {
+  accent-color: #8060a8;
+  width: 100px;
+  cursor: pointer;
+}
+
+.search-progress {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #eee9f1;
+  margin-top: 25px;
+}
+
+.search-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8060c9, #c09bdb);
+  transition: width 0.25s ease;
+}
+
 .search-feedback {
-  margin-top: 28px;
+  margin-top: 22px;
   padding: 20px;
   background: #f7f3ed;
   border-radius: 14px;
   flex-wrap: wrap;
 }
 
-.search-feedback > div:first-child {
+.search-stat {
   display: grid;
   gap: 6px;
 }
 
-.search-feedback strong {
+.search-stat strong {
   font-size: 28px;
 }
 
 .search-message {
   flex: 1;
   min-width: 180px;
+}
+
+.search-message p {
   color: #6d6079;
   font-size: 14px;
+  line-height: 1.6;
+  margin: 7px 0 0;
 }
 
 .search-status {
@@ -209,7 +349,7 @@
   color: #8164a9;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .search-lab {
     padding: 70px 5%;
   }
@@ -223,9 +363,13 @@
     flex-direction: column;
   }
 
+  .search-tabs {
+    flex-wrap: wrap;
+  }
+
   .search-array {
     gap: 8px;
-    padding: 35px 0;
+    padding: 35px 0 20px;
   }
 
   .search-cell {
@@ -236,5 +380,20 @@
     width: 43px;
     height: 52px;
     font-size: 15px;
+  }
+
+  .search-playback {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .search-feedback {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .search-speed {
+    width: 100%;
+    justify-content: space-between;
   }
 }
